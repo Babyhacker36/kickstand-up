@@ -1,7 +1,7 @@
 /* Night road: black asphalt, headlight glow, yellow road paint. */
 :host { --paint: #ffc21a; --panel: #17191d; --edge: #34383f; --dim: #b3b0a8; display: block; }
 
-header { position: relative; height: 440px; overflow: hidden; background: linear-gradient(#0b0c0e 0 30%, #3a1c0c 54%, #d9591a 60%, #0b0c0e 60.2%); }
+header { position: relative; height: 340px; overflow: hidden; background: linear-gradient(#0b0c0e 0 30%, #3a1c0c 54%, #d9591a 60%, #0b0c0e 60.2%); }
 
 /* The road is a flat strip tipped back in 3D, so it narrows toward the horizon. */
 .road { position: absolute; inset: 60% 0 0; perspective: 180px; perspective-origin: 50% 0; overflow: hidden; }
@@ -17,9 +17,10 @@ header { position: relative; height: 440px; overflow: hidden; background: linear
 }
 @keyframes ride { to { background-position-y: 40px; } }
 
-.hero { position: relative; max-width: 960px; margin: 0 auto; padding: 48px 24px 0; }
+.hero { position: relative; max-width: 960px; margin: 0 auto; padding: 32px 24px 0; }
 h1, h2, h3 { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1.1; }
-h1 { margin: 0; font-size: clamp(3.25rem, 13vw, 8rem); line-height: 1; }
+h1 { display: flex; align-items: center; gap: 0.25em; margin: 0; font-size: clamp(1.75rem, 7vw, 2.75rem); line-height: 1; }
+h1 svg { width: 1.9em; height: 1.9em; margin-right: 0.1em; fill: var(--paint); }
 h1 span { color: var(--paint); }
 .hero p { margin: 12px 0 0; font-size: 1.25rem; }
 
@@ -61,7 +62,7 @@ button:active { transform: translateY(1px); }
 button:disabled { color: #b3b0a8; background: #34383f; cursor: not-allowed; }
 
 @media (max-width: 640px) {
-  header { height: 340px; }
+  header { height: 300px; }
   form { grid-template-columns: 1fr; }
   article { flex-direction: column; align-items: stretch; }
   .action { justify-content: space-between; }
