@@ -2,7 +2,7 @@
 
 Find a last-minute motorcycle group ride, or post your own.
 
-![Kickstand Up showing a ride with two riders](docs/screenshot.png)
+![Kickstand Up home page: a race bike in front of the words Ride Out](docs/screenshot.png)
 
 | Layer | Tech | Status |
 | --- | --- | --- |
@@ -45,5 +45,6 @@ python -m pytest
 
 ## Credits
 
-Header photo: [Motorcycle Travel](https://stocksnap.io/photo/motorcycle-travel-S0JYPXGY70) by Benjamin Voros (CC0).
+Bike: cut out and recolored from [KTM RC 8C](https://commons.wikimedia.org/wiki/File:KTM_RC_8C.jpg) on Wikimedia Commons (CC0).
+This is a personal project and is not affiliated with KTM.
 Tab icon: Material Design Icons (Apache 2.0).

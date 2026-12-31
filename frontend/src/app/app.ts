@@ -1,6 +1,6 @@
 // The page's brain: what it remembers, and what happens on each click.
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { NewRide, Ride, RidesApi } from './rides';
@@ -17,6 +17,10 @@ export class App implements OnInit {
   // A signal is a value the page watches. Change it and the page updates.
   rides = signal<Ride[]>([]);
   message = signal('');
+
+  // Computed values work themselves out again whenever rides changes.
+  riderCount = computed(() => this.rides().reduce((sum, ride) => sum + ride.riders.length, 0));
+  spotsLeft = computed(() => this.rides().reduce((sum, ride) => sum + ride.max_riders, 0) - this.riderCount());
 
   // These are tied to the boxes people type in.
   name = '';

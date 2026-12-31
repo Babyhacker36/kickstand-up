@@ -1,11 +1,24 @@
 <header>
-  <div class="intro">
-    <p class="brand">Kickstand Up</p>
-    <h1>Find a ride leaving soon.</h1>
-    <p>Join a last-minute group ride, or post your own and see who shows up.</p>
-    <a href="#rides">See open rides</a>
-  </div>
-  <img src="hero.jpg" width="960" height="640" alt="A classic motorcycle parked under palm trees at dusk" />
+  <nav>
+    <strong>Kickstand Up</strong>
+    <a href="#rides">Open rides</a>
+    <a href="#post">Post a ride</a>
+  </nav>
+
+  <h1>Ride out</h1>
+  <img class="bike far left" src="bike.webp" alt="" />
+  <img class="bike far right" src="bike.webp" alt="" />
+  <img class="bike" src="bike.webp" width="1790" height="1684" alt="KTM RC 8C race bike" />
+
+  <p class="note one">Last-minute group rides. Pick one and show up.</p>
+  <p class="note two">Got a route in mind? Post it and see who's in.</p>
+
+  <dl>
+    <div><dd>{{ rides().length }}</dd><dt>Rides posted</dt></div>
+    <div><dd>{{ riderCount() }}</dd><dt>Riders going</dt></div>
+    <div><dd>{{ spotsLeft() }}</dd><dt>Spots left</dt></div>
+  </dl>
+  <a class="cta" href="#rides">Find a ride</a>
 </header>
 
 <main>
@@ -42,7 +55,7 @@
     }
   </section>
 
-  <section>
+  <section id="post">
     <h2>Post a ride</h2>
     <form ngNativeValidate (ngSubmit)="postRide()">
       <label>
