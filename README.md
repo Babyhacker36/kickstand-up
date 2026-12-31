@@ -42,3 +42,8 @@ cd api
 source .venv/bin/activate
 python -m pytest
 ```
+
+## Credits
+
+Header photo: [Motorcycle Travel](https://stocksnap.io/photo/motorcycle-travel-S0JYPXGY70) by Benjamin Voros (CC0).
+Tab icon: Material Design Icons (Apache 2.0).
