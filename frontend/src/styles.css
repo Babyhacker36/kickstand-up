@@ -1,0 +1,7 @@
+@import '@fontsource/anton/400.css';
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/600.css';
+
+* { box-sizing: border-box; }
+html { color-scheme: dark; background: #0b0c0e; }
+body { margin: 0; font-family: Barlow, system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.5; color: #f2efe8; }

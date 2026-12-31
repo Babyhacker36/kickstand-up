@@ -1,0 +1,61 @@
+<header>
+  <div class="road" aria-hidden="true"><div class="line"></div></div>
+  <div class="hero">
+    <h1>Kickstand <span>Up</span></h1>
+    <p>Find a last-minute group ride, or post your own.</p>
+  </div>
+</header>
+
+<main>
+  <p class="message" role="status">{{ message() }}</p>
+
+  <section>
+    <h2>Open rides</h2>
+    <label class="name">
+      Your name
+      <input name="name" [(ngModel)]="name" maxlength="40" placeholder="Type your name to join" />
+    </label>
+
+    @for (ride of rides(); track ride.id) {
+      <article [class.full]="ride.riders.length >= ride.max_riders">
+        <div class="details">
+          <h3>{{ ride.title }}</h3>
+          <p>Meet at {{ ride.meetup }}</p>
+          <ul>
+            @for (rider of ride.riders; track rider.id) {
+              <li>{{ rider.name }}</li>
+            }
+          </ul>
+        </div>
+        <div class="action">
+          <p class="count">
+            <strong>{{ ride.riders.length }}/{{ ride.max_riders }}</strong>
+            {{ ride.riders.length >= ride.max_riders ? 'Full' : 'riders' }}
+          </p>
+          <button type="button" (click)="joinRide(ride)" [disabled]="!name.trim()">Join</button>
+        </div>
+      </article>
+    } @empty {
+      <p class="empty">No rides yet. Post the first one.</p>
+    }
+  </section>
+
+  <section>
+    <h2>Post a ride</h2>
+    <form ngNativeValidate (ngSubmit)="postRide()">
+      <label>
+        Ride name
+        <input name="title" [(ngModel)]="newRide.title" required minlength="3" maxlength="80" />
+      </label>
+      <label>
+        Meetup spot
+        <input name="meetup" [(ngModel)]="newRide.meetup" required minlength="3" maxlength="120" />
+      </label>
+      <label>
+        Max riders
+        <input name="max_riders" type="number" [(ngModel)]="newRide.max_riders" required min="2" max="50" />
+      </label>
+      <button type="submit">Post ride</button>
+    </form>
+  </section>
+</main>
